@@ -2,7 +2,7 @@
 
 Portal institucional y CMS de **RED RE/MAX Mendoza · Solidaria**, para comunicar, organizar y documentar las iniciativas y eventos benéficos de la red RE/MAX de Mendoza.
 
-> **Estado:** Fase 5 — Portal público implementado en local (inicio, eventos, novedades, noticias, galerías, oficinas, dónde colaborar, sitemap, robots y Open Graph). Sin despliegue. Ver [`docs/architecture/plan-y-riesgos.md`](docs/architecture/plan-y-riesgos.md).
+> **Estado:** Fase 7 — Calidad y lanzamiento en progreso (notificaciones, auditoría, headers de seguridad, pruebas E2E smoke, documentación). Sin despliegue. Ver [`docs/architecture/plan-y-riesgos.md`](docs/architecture/plan-y-riesgos.md).
 
 ## Qué es
 
@@ -102,7 +102,8 @@ Las variables se validan al arranque. Ningún secreto puede tener prefijo `NEXT_
 ```bash
 npm run typecheck
 npm run test:unit
-npm run test:int     # aislamiento entre oficinas, invitaciones, autenticación y auditoría
+npm run test:int     # aislamiento entre oficinas, invitaciones, autenticación, eventos, contenidos, ubicaciones y notificaciones
+npm run test:e2e     # pruebas end-to-end con Playwright (requiere navegadores instalados: npx playwright install)
 ```
 
 `test:int` usa `TEST_DATABASE_URL` (por defecto `corazones_en_red_test` en el puerto 5434) y recrea su esquema en cada ejecución. Se niega a arrancar si el nombre de la base no termina en `_test`.

@@ -84,6 +84,7 @@ export interface Config {
     'event-updates': EventUpdate;
     news: News;
     galleries: Gallery;
+    notifications: Notification;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -108,6 +109,7 @@ export interface Config {
     'event-updates': EventUpdatesSelect<false> | EventUpdatesSelect<true>;
     news: NewsSelect<false> | NewsSelect<true>;
     galleries: GalleriesSelect<false> | GalleriesSelect<true>;
+    notifications: NotificationsSelect<false> | NotificationsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -837,6 +839,23 @@ export interface Gallery {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notifications".
+ */
+export interface Notification {
+  id: number;
+  usuario: number | User;
+  tipo: 'info' | 'invitacion' | 'aprobacion' | 'recordatorio' | 'sistema';
+  titulo: string;
+  mensaje?: string | null;
+  enlace?: string | null;
+  leida?: boolean | null;
+  leidaEn?: string | null;
+  clave?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -926,6 +945,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'galleries';
         value: number | Gallery;
+      } | null)
+    | ({
+        relationTo: 'notifications';
+        value: number | Notification;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1434,6 +1457,22 @@ export interface GalleriesSelect<T extends boolean = true> {
   autor?: T;
   estado?: T;
   relacionadas?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notifications_select".
+ */
+export interface NotificationsSelect<T extends boolean = true> {
+  usuario?: T;
+  tipo?: T;
+  titulo?: T;
+  mensaje?: T;
+  enlace?: T;
+  leida?: T;
+  leidaEn?: T;
+  clave?: T;
   updatedAt?: T;
   createdAt?: T;
 }

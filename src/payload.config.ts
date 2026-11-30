@@ -20,6 +20,7 @@ import { Locations } from './collections/Locations'
 import { ReceptionPoints } from './collections/ReceptionPoints'
 import { Media } from './collections/Media'
 import { News } from './collections/News'
+import { Notifications } from './collections/Notifications'
 import { Oficinas } from './collections/Oficinas'
 import { Users } from './collections/Users'
 import { SiteSettings } from './globals/SiteSettings'
@@ -57,6 +58,7 @@ export default buildConfig({
     EventUpdates,
     News,
     Galleries,
+    Notifications,
   ],
   editor: lexicalEditor(),
   secret: entorno.PAYLOAD_SECRET,

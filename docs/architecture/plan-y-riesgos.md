@@ -8,7 +8,9 @@
 - Fase 2 implementada: colecciones `events`, `event-participations`, `event-categories`, `beneficiaries`, `event-beneficiaries`, `donation-types`. Flujo completo de invitación, aceptación, rechazo, retiro y finalización. Access control por oficina responsable/participante. Validación de fechas confirmadas.
 - Fase 3 implementada: colección `media` con almacenamiento en disco local (carpeta `media/`), variantes de imagen, visibilidad público/privado y papelera; colecciones `event-updates`, `news` y `galleries` con estados de publicación, programación y auditoría. El plugin S3 queda preparado pero inactivo hasta confirmar Cloudflare R2.
 - Fase 5 implementada: portal público con inicio, eventos (listado y detalle), novedades, noticias, galerías, oficinas, dónde colaborar, identidad visual con el logo original (sin modificar), sitemap, robots y Open Graph básico. Global `site-settings` para textos del hero.
-- Verificación: `typecheck` sin errores, 11 pruebas unitarias y 103 de integración en verde, `next build` correcto.
+- Fase 6 implementada: colección `notifications`, módulo de correo (Resend si hay clave, consola si no), headers de seguridad reforzados. Auditoría completa por colección.
+- Fase 7 en progreso: pruebas E2E smoke (Playwright), documentación actualizada, backups/restauración documentados (pendiente de prueba real).
+- Verificación: `typecheck` sin errores, 11 pruebas unitarias y 115 de integración en verde, `next build` correcto.
 - Pendiente de Fase 1: el linter, la ruta de recuperación de contraseña (requiere `RESEND_API_KEY`, Fase 6) y la política de denegaciones en auditoría.
 - Pendiente de Fase 2: formulario modular por pestañas en el panel (se completa con las vistas de Payload), ubicaciones y multimedia (Fases 3 y 4), portal público (Fase 5).
 - Sin despliegue. Autorizado por el responsable: trabajar solo en local.

@@ -17,6 +17,7 @@ export function obtenerPayload(): Promise<Payload> {
 export async function limpiarBaseDeDatos(): Promise<void> {
   const payload = await obtenerPayload()
   const colecciones = [
+    'notifications',
     'event-beneficiaries',
     'event-reception-points',
     'event-participations',
