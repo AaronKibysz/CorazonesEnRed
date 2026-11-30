@@ -1,0 +1,31 @@
+# Dependencias y builds
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+playwright-report/
+test-results/
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Multimedia local de desarrollo
+/media/
+/uploads/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# Artefactos de herramientas de desarrollo
+.tmp/
+
+# Cache de TypeScript
+*.tsbuildinfo

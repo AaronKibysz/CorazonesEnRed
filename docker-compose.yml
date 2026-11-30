@@ -1,0 +1,22 @@
+﻿services:
+  db:
+    image: postgres:16-alpine
+    container_name: corazones-en-red-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: corazones
+      POSTGRES_PASSWORD: cambiar-en-local
+      POSTGRES_DB: corazones_en_red
+    ports:
+      - "5434:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U corazones -d corazones_en_red"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  db-data:
+
