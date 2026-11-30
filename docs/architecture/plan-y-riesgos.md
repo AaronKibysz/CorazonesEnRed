@@ -5,8 +5,10 @@
 - Node 24.22.3 instalado en `%LOCALAPPDATA%\nodejs-24.22.3` (sin cambiar la instalación previa 24.10.0). Para comandos en esta máquina: añadir esa carpeta al `PATH`.
 - Next.js 16.4.6, Payload 3.94.2 (y plugins), PostgreSQL 16 en Docker (puerto 5434), TypeScript 5.9.3, Vitest 5.1.2, Zod 4.6.7.
 - Fase 1 implementada: colecciones `oficinas`, `users`, `invitations`, `audit-logs`; access control por rol y oficina; invitaciones con token de un solo uso; auditoría de solo inserción; datos ficticios de desarrollo.
-- Verificación: `typecheck` sin errores, 11 pruebas unitarias y 43 de integración en verde, `next build` correcto y flujo HTTP de invitaciones probado en desarrollo.
+- Fase 2 implementada: colecciones `events`, `event-participations`, `event-categories`, `beneficiaries`, `event-beneficiaries`, `donation-types`. Flujo completo de invitación, aceptación, rechazo, retiro y finalización. Access control por oficina responsable/participante. Validación de fechas confirmadas.
+- Verificación: `typecheck` sin errores, 11 pruebas unitarias y 83 de integración en verde, `next build` correcto.
 - Pendiente de Fase 1: el linter, la ruta de recuperación de contraseña (requiere `RESEND_API_KEY`, Fase 6) y la política de denegaciones en auditoría.
+- Pendiente de Fase 2: formulario modular por pestañas en el panel (se completa con las vistas de Payload), ubicaciones y multimedia (Fases 3 y 4), portal público (Fase 5).
 - Sin despliegue. Autorizado por el responsable: trabajar solo en local.
 
 ## 2. Bloqueos y decisiones que requieren confirmación

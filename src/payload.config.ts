@@ -6,6 +6,12 @@ import { buildConfig } from 'payload'
 import sharp from 'sharp'
 
 import { AuditLogs } from './collections/AuditLogs'
+import { Beneficiaries } from './collections/Beneficiaries'
+import { DonationTypes } from './collections/DonationTypes'
+import { EventBeneficiaries } from './collections/EventBeneficiaries'
+import { EventCategories } from './collections/EventCategories'
+import { EventParticipations } from './collections/EventParticipations'
+import { Events } from './collections/Events'
 import { Invitations } from './collections/Invitations'
 import { Oficinas } from './collections/Oficinas'
 import { Users } from './collections/Users'
@@ -24,7 +30,18 @@ export default buildConfig({
       baseDir: dirSrc,
     },
   },
-  collections: [Oficinas, Users, Invitations, AuditLogs],
+  collections: [
+    Oficinas,
+    Users,
+    Invitations,
+    AuditLogs,
+    EventCategories,
+    DonationTypes,
+    Beneficiaries,
+    Events,
+    EventParticipations,
+    EventBeneficiaries,
+  ],
   editor: lexicalEditor(),
   secret: entorno.PAYLOAD_SECRET,
   serverURL: entorno.NEXT_PUBLIC_SITE_URL,

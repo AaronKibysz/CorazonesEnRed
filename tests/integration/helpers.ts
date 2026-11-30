@@ -16,7 +16,18 @@ export function obtenerPayload(): Promise<Payload> {
 
 export async function limpiarBaseDeDatos(): Promise<void> {
   const payload = await obtenerPayload()
-  const colecciones = ['audit-logs', 'invitations', 'users', 'oficinas'] as const
+  const colecciones = [
+    'event-beneficiaries',
+    'event-participations',
+    'events',
+    'beneficiaries',
+    'donation-types',
+    'event-categories',
+    'audit-logs',
+    'invitations',
+    'users',
+    'oficinas',
+  ] as const
   for (const collection of colecciones) {
     await payload.delete({
       collection,

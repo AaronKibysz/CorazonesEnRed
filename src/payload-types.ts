@@ -71,6 +71,12 @@ export interface Config {
     users: User;
     invitations: Invitation;
     'audit-logs': AuditLog;
+    'event-categories': EventCategory;
+    'donation-types': DonationType;
+    beneficiaries: Beneficiary;
+    events: Event;
+    'event-participations': EventParticipation;
+    'event-beneficiaries': EventBeneficiary;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -82,6 +88,12 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     invitations: InvitationsSelect<false> | InvitationsSelect<true>;
     'audit-logs': AuditLogsSelect<false> | AuditLogsSelect<true>;
+    'event-categories': EventCategoriesSelect<false> | EventCategoriesSelect<true>;
+    'donation-types': DonationTypesSelect<false> | DonationTypesSelect<true>;
+    beneficiaries: BeneficiariesSelect<false> | BeneficiariesSelect<true>;
+    events: EventsSelect<false> | EventsSelect<true>;
+    'event-participations': EventParticipationsSelect<false> | EventParticipationsSelect<true>;
+    'event-beneficiaries': EventBeneficiariesSelect<false> | EventBeneficiariesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -229,6 +241,274 @@ export interface AuditLog {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "event-categories".
+ */
+export interface EventCategory {
+  id: number;
+  nombre: string;
+  slug: string;
+  descripcion?: string | null;
+  activa?: boolean | null;
+  orden?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "donation-types".
+ */
+export interface DonationType {
+  id: number;
+  nombre: string;
+  slug: string;
+  descripcion?: string | null;
+  instrucciones?: string | null;
+  activa?: boolean | null;
+  orden?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "beneficiaries".
+ */
+export interface Beneficiary {
+  id: number;
+  nombre: string;
+  tipo: 'persona' | 'organizacion' | 'institucion' | 'merendero' | 'barrio' | 'comunidad' | 'otro';
+  descripcionPublica?: string | null;
+  informacionInterna?: string | null;
+  /**
+   * Si es verdadero, no publicar imágenes identificables sin autorización registrada.
+   */
+  contienePersonasMenores?: boolean | null;
+  publicable?: boolean | null;
+  activo?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events".
+ */
+export interface Event {
+  id: number;
+  nombre: string;
+  slug: string;
+  resumenBreve?: string | null;
+  descripcionCompleta?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  objetivos?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  categoria?: (number | null) | EventCategory;
+  etiquetas?:
+    | {
+        valor: string;
+        id?: string | null;
+      }[]
+    | null;
+  destacados?:
+    | {
+        texto: string;
+        id?: string | null;
+      }[]
+    | null;
+  mensajePrincipal?: string | null;
+  estadoPublicacion?: ('borrador' | 'programado' | 'publicado' | 'archivado') | null;
+  visibilidadPublica?: boolean | null;
+  fechaProgramada?: string | null;
+  sinFechaInicio?: boolean | null;
+  fechaInicio?: string | null;
+  sinFechaFin?: boolean | null;
+  fechaFin?: string | null;
+  fechaEfectivaFin?: string | null;
+  hitos?:
+    | {
+        titulo: string;
+        fecha: string;
+        hora?: string | null;
+        descripcion?: string | null;
+        orden?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Se deriva automáticamente del creador. Solo un administrador general puede cambiarla.
+   */
+  oficinaResponsable: number | Oficina;
+  /**
+   * Cambios de estado requieren confirmación explícita y generan auditoría.
+   */
+  estadoEvento?: ('proximo' | 'activo' | 'finalizado' | 'cancelado') | null;
+  tiposDonacion?: (number | DonationType)[] | null;
+  articulosSolicitados?:
+    | {
+        donationType?: (number | null) | DonationType;
+        descripcion?: string | null;
+        condiciones?: string | null;
+        restricciones?: string | null;
+        instrucciones?: string | null;
+        objetivoCantidad?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  periodoRecepcion?: {
+    inicio?: string | null;
+    fin?: string | null;
+  };
+  preguntasFrecuentes?:
+    | {
+        pregunta: string;
+        respuesta: string;
+        id?: string | null;
+      }[]
+    | null;
+  contactos?:
+    | {
+        nombre: string;
+        cargo?: string | null;
+        email?: string | null;
+        telefono?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  enlaces?:
+    | {
+        url: string;
+        tipo?: ('instagram' | 'web' | 'otro') | null;
+        id?: string | null;
+      }[]
+    | null;
+  aclaraciones?: string | null;
+  logistica?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  secciones?:
+    | {
+        titulo: string;
+        contenido?: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        } | null;
+        id?: string | null;
+      }[]
+    | null;
+  resultados?: {
+    resultado?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+    cantidadDonaciones?: number | null;
+    cantidadArticulos?: number | null;
+    beneficiariosAlcanzados?: number | null;
+    institucionesBeneficiadas?: number | null;
+    fechaEntrega?: string | null;
+    observaciones?: string | null;
+    estadoVerificacion?: ('pendiente' | 'confirmado') | null;
+    informeCierrePublicado?: boolean | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "event-participations".
+ */
+export interface EventParticipation {
+  id: number;
+  evento: number | Event;
+  oficina: number | Oficina;
+  oficinaResponsable?: (number | null) | Oficina;
+  tipoColaboracion?:
+    ('recoleccion' | 'puntos_recepcion' | 'difusion' | 'actividades' | 'logistica' | 'recursos' | 'otra')[] | null;
+  descripcionSolicitud?: string | null;
+  estado: 'pendiente' | 'aceptada' | 'rechazada' | 'retirada' | 'finalizada';
+  motivoRechazo?: string | null;
+  invitadaPor?: (number | null) | User;
+  contactosResponsables?: (number | User)[] | null;
+  fechaEnvio?: string | null;
+  fechaRespuesta?: string | null;
+  fechaRetiro?: string | null;
+  recordatorios?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "event-beneficiaries".
+ */
+export interface EventBeneficiary {
+  id: number;
+  evento: number | Event;
+  beneficiario: number | Beneficiary;
+  descripcionEnEvento?: string | null;
+  publicable?: boolean | null;
+  alcance?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -266,6 +546,30 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'audit-logs';
         value: number | AuditLog;
+      } | null)
+    | ({
+        relationTo: 'event-categories';
+        value: number | EventCategory;
+      } | null)
+    | ({
+        relationTo: 'donation-types';
+        value: number | DonationType;
+      } | null)
+    | ({
+        relationTo: 'beneficiaries';
+        value: number | Beneficiary;
+      } | null)
+    | ({
+        relationTo: 'events';
+        value: number | Event;
+      } | null)
+    | ({
+        relationTo: 'event-participations';
+        value: number | EventParticipation;
+      } | null)
+    | ({
+        relationTo: 'event-beneficiaries';
+        value: number | EventBeneficiary;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -384,6 +688,192 @@ export interface AuditLogsSelect<T extends boolean = true> {
   valoresAnteriores?: T;
   valoresNuevos?: T;
   resultado?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "event-categories_select".
+ */
+export interface EventCategoriesSelect<T extends boolean = true> {
+  nombre?: T;
+  slug?: T;
+  descripcion?: T;
+  activa?: T;
+  orden?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "donation-types_select".
+ */
+export interface DonationTypesSelect<T extends boolean = true> {
+  nombre?: T;
+  slug?: T;
+  descripcion?: T;
+  instrucciones?: T;
+  activa?: T;
+  orden?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "beneficiaries_select".
+ */
+export interface BeneficiariesSelect<T extends boolean = true> {
+  nombre?: T;
+  tipo?: T;
+  descripcionPublica?: T;
+  informacionInterna?: T;
+  contienePersonasMenores?: T;
+  publicable?: T;
+  activo?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events_select".
+ */
+export interface EventsSelect<T extends boolean = true> {
+  nombre?: T;
+  slug?: T;
+  resumenBreve?: T;
+  descripcionCompleta?: T;
+  objetivos?: T;
+  categoria?: T;
+  etiquetas?:
+    | T
+    | {
+        valor?: T;
+        id?: T;
+      };
+  destacados?:
+    | T
+    | {
+        texto?: T;
+        id?: T;
+      };
+  mensajePrincipal?: T;
+  estadoPublicacion?: T;
+  visibilidadPublica?: T;
+  fechaProgramada?: T;
+  sinFechaInicio?: T;
+  fechaInicio?: T;
+  sinFechaFin?: T;
+  fechaFin?: T;
+  fechaEfectivaFin?: T;
+  hitos?:
+    | T
+    | {
+        titulo?: T;
+        fecha?: T;
+        hora?: T;
+        descripcion?: T;
+        orden?: T;
+        id?: T;
+      };
+  oficinaResponsable?: T;
+  estadoEvento?: T;
+  tiposDonacion?: T;
+  articulosSolicitados?:
+    | T
+    | {
+        donationType?: T;
+        descripcion?: T;
+        condiciones?: T;
+        restricciones?: T;
+        instrucciones?: T;
+        objetivoCantidad?: T;
+        id?: T;
+      };
+  periodoRecepcion?:
+    | T
+    | {
+        inicio?: T;
+        fin?: T;
+      };
+  preguntasFrecuentes?:
+    | T
+    | {
+        pregunta?: T;
+        respuesta?: T;
+        id?: T;
+      };
+  contactos?:
+    | T
+    | {
+        nombre?: T;
+        cargo?: T;
+        email?: T;
+        telefono?: T;
+        id?: T;
+      };
+  enlaces?:
+    | T
+    | {
+        url?: T;
+        tipo?: T;
+        id?: T;
+      };
+  aclaraciones?: T;
+  logistica?: T;
+  secciones?:
+    | T
+    | {
+        titulo?: T;
+        contenido?: T;
+        id?: T;
+      };
+  resultados?:
+    | T
+    | {
+        resultado?: T;
+        cantidadDonaciones?: T;
+        cantidadArticulos?: T;
+        beneficiariosAlcanzados?: T;
+        institucionesBeneficiadas?: T;
+        fechaEntrega?: T;
+        observaciones?: T;
+        estadoVerificacion?: T;
+        informeCierrePublicado?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "event-participations_select".
+ */
+export interface EventParticipationsSelect<T extends boolean = true> {
+  evento?: T;
+  oficina?: T;
+  oficinaResponsable?: T;
+  tipoColaboracion?: T;
+  descripcionSolicitud?: T;
+  estado?: T;
+  motivoRechazo?: T;
+  invitadaPor?: T;
+  contactosResponsables?: T;
+  fechaEnvio?: T;
+  fechaRespuesta?: T;
+  fechaRetiro?: T;
+  recordatorios?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "event-beneficiaries_select".
+ */
+export interface EventBeneficiariesSelect<T extends boolean = true> {
+  evento?: T;
+  beneficiario?: T;
+  descripcionEnEvento?: T;
+  publicable?: T;
+  alcance?: T;
   updatedAt?: T;
   createdAt?: T;
 }
