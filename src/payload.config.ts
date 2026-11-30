@@ -22,6 +22,7 @@ import { Media } from './collections/Media'
 import { News } from './collections/News'
 import { Oficinas } from './collections/Oficinas'
 import { Users } from './collections/Users'
+import { SiteSettings } from './globals/SiteSettings'
 import { leerEntorno } from './lib/env'
 
 // Rutas relativas a la raíz del proyecto (cwd): el código también se empaqueta para
@@ -37,6 +38,7 @@ export default buildConfig({
       baseDir: dirSrc,
     },
   },
+  globals: [SiteSettings],
   collections: [
     Oficinas,
     Users,

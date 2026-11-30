@@ -2,6 +2,7 @@ import * as migration_20261130_151945_inicial from './20261130_151945_inicial';
 import * as migration_20261130_154727_fase2_eventos from './20261130_154727_fase2_eventos';
 import * as migration_20261130_170203_fase3_contenidos from './20261130_170203_fase3_contenidos';
 import * as migration_20261130_173436_fase4_ubicaciones from './20261130_173436_fase4_ubicaciones';
+import * as migration_20261130_175114_fase5_sitio from './20261130_175114_fase5_sitio';
 
 export const migrations = [
   {
@@ -22,6 +23,11 @@ export const migrations = [
   {
     up: migration_20261130_173436_fase4_ubicaciones.up,
     down: migration_20261130_173436_fase4_ubicaciones.down,
-    name: '20261130_173436_fase4_ubicaciones'
+    name: '20261130_173436_fase4_ubicaciones',
+  },
+  {
+    up: migration_20261130_175114_fase5_sitio.up,
+    down: migration_20261130_175114_fase5_sitio.down,
+    name: '20261130_175114_fase5_sitio'
   },
 ];
