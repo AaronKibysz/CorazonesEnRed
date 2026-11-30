@@ -1,0 +1,50 @@
+import { postgresAdapter } from '@payloadcms/db-postgres'
+import { resendAdapter } from '@payloadcms/email-resend'
+import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import path from 'path'
+import { buildConfig } from 'payload'
+import sharp from 'sharp'
+
+import { AuditLogs } from './collections/AuditLogs'
+import { Invitations } from './collections/Invitations'
+import { Oficinas } from './collections/Oficinas'
+import { Users } from './collections/Users'
+import { leerEntorno } from './lib/env'
+
+// Rutas relativas a la raíz del proyecto (cwd): el código también se empaqueta para
+// herramientas de desarrollo, donde import.meta.url deja de apuntar a src/.
+const dirSrc = path.resolve(process.cwd(), 'src')
+
+const entorno = leerEntorno()
+
+export default buildConfig({
+  admin: {
+    user: Users.slug,
+    importMap: {
+      baseDir: dirSrc,
+    },
+  },
+  collections: [Oficinas, Users, Invitations, AuditLogs],
+  editor: lexicalEditor(),
+  secret: entorno.PAYLOAD_SECRET,
+  serverURL: entorno.NEXT_PUBLIC_SITE_URL,
+  email: entorno.RESEND_API_KEY
+    ? resendAdapter({
+        apiKey: entorno.RESEND_API_KEY,
+        defaultFromAddress: entorno.EMAIL_FROM,
+        defaultFromName: 'RED RE/MAX Mendoza Solidaria',
+      })
+    : undefined,
+  db: postgresAdapter({
+    pool: {
+      connectionString: entorno.DATABASE_URL,
+    },
+    migrationDir: path.resolve(dirSrc, 'migrations'),
+    push: false,
+  }),
+  sharp,
+  typescript: {
+    outputFile: path.resolve(dirSrc, 'payload-types.ts'),
+  },
+  plugins: [],
+})
