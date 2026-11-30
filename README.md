@@ -2,7 +2,7 @@
 
 Portal institucional y CMS de **RED RE/MAX Mendoza · Solidaria**, para comunicar, organizar y documentar las iniciativas y eventos benéficos de la red RE/MAX de Mendoza.
 
-> **Estado:** Fase 2 — Sistema de eventos implementado en local (eventos, participaciones, categorías, beneficiarios, tipos de donación y flujo de invitaciones). Sin despliegue. Ver [`docs/architecture/plan-y-riesgos.md`](docs/architecture/plan-y-riesgos.md).
+> **Estado:** Fase 3 — Contenidos y multimedia implementados en local (media con almacenamiento local, novedades, noticias, galerías y papelera). Sin despliegue. Ver [`docs/architecture/plan-y-riesgos.md`](docs/architecture/plan-y-riesgos.md).
 
 ## Qué es
 

@@ -19,7 +19,11 @@ export async function limpiarBaseDeDatos(): Promise<void> {
   const colecciones = [
     'event-beneficiaries',
     'event-participations',
+    'event-updates',
+    'news',
+    'galleries',
     'events',
+    'media',
     'beneficiaries',
     'donation-types',
     'event-categories',

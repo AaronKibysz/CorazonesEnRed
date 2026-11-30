@@ -1,5 +1,6 @@
 import * as migration_20261130_151945_inicial from './20261130_151945_inicial';
 import * as migration_20261130_154727_fase2_eventos from './20261130_154727_fase2_eventos';
+import * as migration_20261130_170203_fase3_contenidos from './20261130_170203_fase3_contenidos';
 
 export const migrations = [
   {
@@ -10,6 +11,11 @@ export const migrations = [
   {
     up: migration_20261130_154727_fase2_eventos.up,
     down: migration_20261130_154727_fase2_eventos.down,
-    name: '20261130_154727_fase2_eventos'
+    name: '20261130_154727_fase2_eventos',
+  },
+  {
+    up: migration_20261130_170203_fase3_contenidos.up,
+    down: migration_20261130_170203_fase3_contenidos.down,
+    name: '20261130_170203_fase3_contenidos'
   },
 ];

@@ -11,8 +11,12 @@ import { DonationTypes } from './collections/DonationTypes'
 import { EventBeneficiaries } from './collections/EventBeneficiaries'
 import { EventCategories } from './collections/EventCategories'
 import { EventParticipations } from './collections/EventParticipations'
+import { EventUpdates } from './collections/EventUpdates'
 import { Events } from './collections/Events'
+import { Galleries } from './collections/Galleries'
 import { Invitations } from './collections/Invitations'
+import { Media } from './collections/Media'
+import { News } from './collections/News'
 import { Oficinas } from './collections/Oficinas'
 import { Users } from './collections/Users'
 import { leerEntorno } from './lib/env'
@@ -35,12 +39,16 @@ export default buildConfig({
     Users,
     Invitations,
     AuditLogs,
+    Media,
     EventCategories,
     DonationTypes,
     Beneficiaries,
     Events,
     EventParticipations,
     EventBeneficiaries,
+    EventUpdates,
+    News,
+    Galleries,
   ],
   editor: lexicalEditor(),
   secret: entorno.PAYLOAD_SECRET,

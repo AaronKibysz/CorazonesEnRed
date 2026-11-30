@@ -71,12 +71,16 @@ export interface Config {
     users: User;
     invitations: Invitation;
     'audit-logs': AuditLog;
+    media: Media;
     'event-categories': EventCategory;
     'donation-types': DonationType;
     beneficiaries: Beneficiary;
     events: Event;
     'event-participations': EventParticipation;
     'event-beneficiaries': EventBeneficiary;
+    'event-updates': EventUpdate;
+    news: News;
+    galleries: Gallery;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -88,12 +92,16 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     invitations: InvitationsSelect<false> | InvitationsSelect<true>;
     'audit-logs': AuditLogsSelect<false> | AuditLogsSelect<true>;
+    media: MediaSelect<false> | MediaSelect<true>;
     'event-categories': EventCategoriesSelect<false> | EventCategoriesSelect<true>;
     'donation-types': DonationTypesSelect<false> | DonationTypesSelect<true>;
     beneficiaries: BeneficiariesSelect<false> | BeneficiariesSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
     'event-participations': EventParticipationsSelect<false> | EventParticipationsSelect<true>;
     'event-beneficiaries': EventBeneficiariesSelect<false> | EventBeneficiariesSelect<true>;
+    'event-updates': EventUpdatesSelect<false> | EventUpdatesSelect<true>;
+    news: NewsSelect<false> | NewsSelect<true>;
+    galleries: GalleriesSelect<false> | GalleriesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -238,6 +246,59 @@ export interface AuditLog {
   resultado: 'ok' | 'denegado' | 'error';
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  /**
+   * Obligatorio para imágenes publicadas.
+   */
+  alt?: string | null;
+  descripcion?: string | null;
+  tipo?: ('imagen' | 'video' | 'documento') | null;
+  visibilidad?: ('publico' | 'privado') | null;
+  /**
+   * Mover a papelera no borra el archivo si tiene referencias.
+   */
+  estado?: ('activo' | 'papelera') | null;
+  oficina?: (number | null) | Oficina;
+  creadoPor?: (number | null) | User;
+  /**
+   * Documento de autorización para imágenes identificables de menores.
+   */
+  autorizacionImagen?: (number | null) | Media;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    miniatura?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    mediana?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -509,6 +570,140 @@ export interface EventBeneficiary {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "event-updates".
+ */
+export interface EventUpdate {
+  id: number;
+  titulo: string;
+  descripcionCorta?: string | null;
+  contenido?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  evento: number | Event;
+  oficina?: (number | null) | Oficina;
+  autor?: (number | null) | User;
+  fecha?: string | null;
+  media?: (number | Media)[] | null;
+  estadoPublicacion?:
+    | (
+        | 'borrador'
+        | 'pendiente_revision'
+        | 'cambios_solicitados'
+        | 'rechazado'
+        | 'programado'
+        | 'publicado'
+        | 'retirado'
+      )
+    | null;
+  programadaPara?: string | null;
+  revision?: {
+    revisadaPor?: (number | null) | User;
+    fechaRevision?: string | null;
+    comentario?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "news".
+ */
+export interface News {
+  id: number;
+  titulo: string;
+  descripcion?: string | null;
+  contenido?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  imagenPrincipal?: (number | null) | Media;
+  galeria?: (number | null) | Gallery;
+  categoria?: (number | null) | EventCategory;
+  oficina?: (number | null) | Oficina;
+  autor?: (number | null) | User;
+  fecha?: string | null;
+  evento?: (number | null) | Event;
+  estadoPublicacion?:
+    | (
+        | 'borrador'
+        | 'pendiente_revision'
+        | 'cambios_solicitados'
+        | 'rechazado'
+        | 'programado'
+        | 'publicado'
+        | 'retirado'
+      )
+    | null;
+  programadaPara?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "galleries".
+ */
+export interface Gallery {
+  id: number;
+  titulo: string;
+  descripcion?: string | null;
+  tipo?: ('fotos' | 'videos' | 'documentos') | null;
+  items?:
+    | {
+        media: number | Media;
+        orden?: number | null;
+        esPortada?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  portada?: (number | null) | Media;
+  fecha?: string | null;
+  oficina?: (number | null) | Oficina;
+  autor?: (number | null) | User;
+  estado?: ('borrador' | 'publicado' | 'retirado') | null;
+  relacionadas?:
+    | (
+        | {
+            relationTo: 'events';
+            value: number | Event;
+          }
+        | {
+            relationTo: 'event-updates';
+            value: number | EventUpdate;
+          }
+        | {
+            relationTo: 'news';
+            value: number | News;
+          }
+      )[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -548,6 +743,10 @@ export interface PayloadLockedDocument {
         value: number | AuditLog;
       } | null)
     | ({
+        relationTo: 'media';
+        value: number | Media;
+      } | null)
+    | ({
         relationTo: 'event-categories';
         value: number | EventCategory;
       } | null)
@@ -570,6 +769,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'event-beneficiaries';
         value: number | EventBeneficiary;
+      } | null)
+    | ({
+        relationTo: 'event-updates';
+        value: number | EventUpdate;
+      } | null)
+    | ({
+        relationTo: 'news';
+        value: number | News;
+      } | null)
+    | ({
+        relationTo: 'galleries';
+        value: number | Gallery;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -690,6 +901,55 @@ export interface AuditLogsSelect<T extends boolean = true> {
   resultado?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media_select".
+ */
+export interface MediaSelect<T extends boolean = true> {
+  alt?: T;
+  descripcion?: T;
+  tipo?: T;
+  visibilidad?: T;
+  estado?: T;
+  oficina?: T;
+  creadoPor?: T;
+  autorizacionImagen?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+  sizes?:
+    | T
+    | {
+        miniatura?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        mediana?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -874,6 +1134,76 @@ export interface EventBeneficiariesSelect<T extends boolean = true> {
   descripcionEnEvento?: T;
   publicable?: T;
   alcance?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "event-updates_select".
+ */
+export interface EventUpdatesSelect<T extends boolean = true> {
+  titulo?: T;
+  descripcionCorta?: T;
+  contenido?: T;
+  evento?: T;
+  oficina?: T;
+  autor?: T;
+  fecha?: T;
+  media?: T;
+  estadoPublicacion?: T;
+  programadaPara?: T;
+  revision?:
+    | T
+    | {
+        revisadaPor?: T;
+        fechaRevision?: T;
+        comentario?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "news_select".
+ */
+export interface NewsSelect<T extends boolean = true> {
+  titulo?: T;
+  descripcion?: T;
+  contenido?: T;
+  imagenPrincipal?: T;
+  galeria?: T;
+  categoria?: T;
+  oficina?: T;
+  autor?: T;
+  fecha?: T;
+  evento?: T;
+  estadoPublicacion?: T;
+  programadaPara?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "galleries_select".
+ */
+export interface GalleriesSelect<T extends boolean = true> {
+  titulo?: T;
+  descripcion?: T;
+  tipo?: T;
+  items?:
+    | T
+    | {
+        media?: T;
+        orden?: T;
+        esPortada?: T;
+        id?: T;
+      };
+  portada?: T;
+  fecha?: T;
+  oficina?: T;
+  autor?: T;
+  estado?: T;
+  relacionadas?: T;
   updatedAt?: T;
   createdAt?: T;
 }
