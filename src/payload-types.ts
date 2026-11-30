@@ -72,12 +72,15 @@ export interface Config {
     invitations: Invitation;
     'audit-logs': AuditLog;
     media: Media;
+    locations: Location;
+    'reception-points': ReceptionPoint;
     'event-categories': EventCategory;
     'donation-types': DonationType;
     beneficiaries: Beneficiary;
     events: Event;
     'event-participations': EventParticipation;
     'event-beneficiaries': EventBeneficiary;
+    'event-reception-points': EventReceptionPoint;
     'event-updates': EventUpdate;
     news: News;
     galleries: Gallery;
@@ -93,12 +96,15 @@ export interface Config {
     invitations: InvitationsSelect<false> | InvitationsSelect<true>;
     'audit-logs': AuditLogsSelect<false> | AuditLogsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    locations: LocationsSelect<false> | LocationsSelect<true>;
+    'reception-points': ReceptionPointsSelect<false> | ReceptionPointsSelect<true>;
     'event-categories': EventCategoriesSelect<false> | EventCategoriesSelect<true>;
     'donation-types': DonationTypesSelect<false> | DonationTypesSelect<true>;
     beneficiaries: BeneficiariesSelect<false> | BeneficiariesSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
     'event-participations': EventParticipationsSelect<false> | EventParticipationsSelect<true>;
     'event-beneficiaries': EventBeneficiariesSelect<false> | EventBeneficiariesSelect<true>;
+    'event-reception-points': EventReceptionPointsSelect<false> | EventReceptionPointsSelect<true>;
     'event-updates': EventUpdatesSelect<false> | EventUpdatesSelect<true>;
     news: NewsSelect<false> | NewsSelect<true>;
     galleries: GalleriesSelect<false> | GalleriesSelect<true>;
@@ -302,6 +308,87 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "locations".
+ */
+export interface Location {
+  id: number;
+  nombre: string;
+  tipo:
+    | 'oficina'
+    | 'punto_recepcion'
+    | 'merendero'
+    | 'institucion'
+    | 'lugar_realizacion'
+    | 'lugar_entrega'
+    | 'barrio'
+    | 'organizacion'
+    | 'otro';
+  direccion?: string | null;
+  ciudad?: string | null;
+  provincia?: string | null;
+  pais?: string | null;
+  coordenadas?: {
+    latitud?: number | null;
+    longitud?: number | null;
+  };
+  geocodificacionOrigen?: ('manual' | 'nominatim') | null;
+  descripcion?: string | null;
+  contacto?: string | null;
+  horarios?:
+    | {
+        dia?: string | null;
+        desde?: string | null;
+        hasta?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  fotografias?: (number | Media)[] | null;
+  activa?: boolean | null;
+  oficina?: (number | null) | Oficina;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reception-points".
+ */
+export interface ReceptionPoint {
+  id: number;
+  nombre: string;
+  ubicacion: number | Location;
+  tipo?: ('oficina' | 'externo') | null;
+  oficinaAsociada?: (number | null) | Oficina;
+  responsable?: string | null;
+  horarios?:
+    | {
+        dia?: string | null;
+        desde?: string | null;
+        hasta?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  contacto?: string | null;
+  instrucciones?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  activo?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "event-categories".
  */
 export interface EventCategory {
@@ -339,6 +426,7 @@ export interface Beneficiary {
   tipo: 'persona' | 'organizacion' | 'institucion' | 'merendero' | 'barrio' | 'comunidad' | 'otro';
   descripcionPublica?: string | null;
   informacionInterna?: string | null;
+  ubicacion?: (number | null) | Location;
   /**
    * Si es verdadero, no publicar imágenes identificables sin autorización registrada.
    */
@@ -419,6 +507,7 @@ export interface Event {
         id?: string | null;
       }[]
     | null;
+  lugares?: (number | Location)[] | null;
   /**
    * Se deriva automáticamente del creador. Solo un administrador general puede cambiarla.
    */
@@ -565,6 +654,46 @@ export interface EventBeneficiary {
   descripcionEnEvento?: string | null;
   publicable?: boolean | null;
   alcance?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "event-reception-points".
+ */
+export interface EventReceptionPoint {
+  id: number;
+  evento: number | Event;
+  puntoRecepcion: number | ReceptionPoint;
+  oficinaResponsableEvento?: (number | null) | Oficina;
+  oficinaPunto?: (number | null) | Oficina;
+  donacionesAceptadas?: (number | DonationType)[] | null;
+  fechaInicio?: string | null;
+  fechaFin?: string | null;
+  horarios?:
+    | {
+        dia?: string | null;
+        desde?: string | null;
+        hasta?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  instrucciones?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  estadoRecepcion?: ('programado' | 'activo' | 'pausado' | 'finalizado') | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -747,6 +876,14 @@ export interface PayloadLockedDocument {
         value: number | Media;
       } | null)
     | ({
+        relationTo: 'locations';
+        value: number | Location;
+      } | null)
+    | ({
+        relationTo: 'reception-points';
+        value: number | ReceptionPoint;
+      } | null)
+    | ({
         relationTo: 'event-categories';
         value: number | EventCategory;
       } | null)
@@ -769,6 +906,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'event-beneficiaries';
         value: number | EventBeneficiary;
+      } | null)
+    | ({
+        relationTo: 'event-reception-points';
+        value: number | EventReceptionPoint;
       } | null)
     | ({
         relationTo: 'event-updates';
@@ -953,6 +1094,64 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "locations_select".
+ */
+export interface LocationsSelect<T extends boolean = true> {
+  nombre?: T;
+  tipo?: T;
+  direccion?: T;
+  ciudad?: T;
+  provincia?: T;
+  pais?: T;
+  coordenadas?:
+    | T
+    | {
+        latitud?: T;
+        longitud?: T;
+      };
+  geocodificacionOrigen?: T;
+  descripcion?: T;
+  contacto?: T;
+  horarios?:
+    | T
+    | {
+        dia?: T;
+        desde?: T;
+        hasta?: T;
+        id?: T;
+      };
+  fotografias?: T;
+  activa?: T;
+  oficina?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reception-points_select".
+ */
+export interface ReceptionPointsSelect<T extends boolean = true> {
+  nombre?: T;
+  ubicacion?: T;
+  tipo?: T;
+  oficinaAsociada?: T;
+  responsable?: T;
+  horarios?:
+    | T
+    | {
+        dia?: T;
+        desde?: T;
+        hasta?: T;
+        id?: T;
+      };
+  contacto?: T;
+  instrucciones?: T;
+  activo?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "event-categories_select".
  */
 export interface EventCategoriesSelect<T extends boolean = true> {
@@ -987,6 +1186,7 @@ export interface BeneficiariesSelect<T extends boolean = true> {
   tipo?: T;
   descripcionPublica?: T;
   informacionInterna?: T;
+  ubicacion?: T;
   contienePersonasMenores?: T;
   publicable?: T;
   activo?: T;
@@ -1035,6 +1235,7 @@ export interface EventsSelect<T extends boolean = true> {
         orden?: T;
         id?: T;
       };
+  lugares?: T;
   oficinaResponsable?: T;
   estadoEvento?: T;
   tiposDonacion?: T;
@@ -1134,6 +1335,31 @@ export interface EventBeneficiariesSelect<T extends boolean = true> {
   descripcionEnEvento?: T;
   publicable?: T;
   alcance?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "event-reception-points_select".
+ */
+export interface EventReceptionPointsSelect<T extends boolean = true> {
+  evento?: T;
+  puntoRecepcion?: T;
+  oficinaResponsableEvento?: T;
+  oficinaPunto?: T;
+  donacionesAceptadas?: T;
+  fechaInicio?: T;
+  fechaFin?: T;
+  horarios?:
+    | T
+    | {
+        dia?: T;
+        desde?: T;
+        hasta?: T;
+        id?: T;
+      };
+  instrucciones?: T;
+  estadoRecepcion?: T;
   updatedAt?: T;
   createdAt?: T;
 }

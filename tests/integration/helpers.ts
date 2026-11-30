@@ -18,11 +18,14 @@ export async function limpiarBaseDeDatos(): Promise<void> {
   const payload = await obtenerPayload()
   const colecciones = [
     'event-beneficiaries',
+    'event-reception-points',
     'event-participations',
     'event-updates',
     'news',
     'galleries',
     'events',
+    'reception-points',
+    'locations',
     'media',
     'beneficiaries',
     'donation-types',

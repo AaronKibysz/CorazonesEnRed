@@ -10,11 +10,14 @@ import { Beneficiaries } from './collections/Beneficiaries'
 import { DonationTypes } from './collections/DonationTypes'
 import { EventBeneficiaries } from './collections/EventBeneficiaries'
 import { EventCategories } from './collections/EventCategories'
+import { EventReceptionPoints } from './collections/EventReceptionPoints'
 import { EventParticipations } from './collections/EventParticipations'
 import { EventUpdates } from './collections/EventUpdates'
 import { Events } from './collections/Events'
 import { Galleries } from './collections/Galleries'
 import { Invitations } from './collections/Invitations'
+import { Locations } from './collections/Locations'
+import { ReceptionPoints } from './collections/ReceptionPoints'
 import { Media } from './collections/Media'
 import { News } from './collections/News'
 import { Oficinas } from './collections/Oficinas'
@@ -40,12 +43,15 @@ export default buildConfig({
     Invitations,
     AuditLogs,
     Media,
+    Locations,
+    ReceptionPoints,
     EventCategories,
     DonationTypes,
     Beneficiaries,
     Events,
     EventParticipations,
     EventBeneficiaries,
+    EventReceptionPoints,
     EventUpdates,
     News,
     Galleries,

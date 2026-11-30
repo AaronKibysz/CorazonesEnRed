@@ -81,6 +81,12 @@ export const Beneficiaries: CollectionConfig = {
       },
     },
     {
+      name: 'ubicacion',
+      type: 'relationship',
+      relationTo: 'locations',
+      label: 'Ubicación',
+    },
+    {
       name: 'contienePersonasMenores',
       type: 'checkbox',
       defaultValue: false,

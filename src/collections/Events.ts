@@ -246,6 +246,14 @@ export const Events: CollectionConfig = {
         },
       ],
     },
+    // Lugares
+    {
+      name: 'lugares',
+      type: 'relationship',
+      relationTo: 'locations',
+      hasMany: true,
+      label: 'Lugares relacionados',
+    },
     // Oficinas
     {
       name: 'oficinaResponsable',
