@@ -96,7 +96,8 @@ Reglas:
 
 ## 6. Caché y rendimiento
 
-- Páginas públicas con `revalidate` y etiquetas de caché por colección (`revalidateTag`) disparadas en `afterChange`/`afterDelete` de cada colección publicable.
+- Páginas públicas con revalidación incremental: `revalidate = 60` en `src/app/(frontend)/layout.tsx` (y 3600 s en el sitemap). Sin esto, las páginas se prerenderizan en el build y no muestran lo publicado hasta un nuevo deploy.
+- Pendiente: invalidación inmediata al publicar (`revalidateTag`/`revalidatePath` desde `afterChange`/`afterDelete` de cada colección publicable). Hoy el contenido tarda hasta 60 s en verse.
 - Imágenes: el storage genera variantes con `sharp` (`imageSizes`) y se sirven con `next/image`.
 - Listados paginados (límite por defecto 12).
 - Consultas con `depth` explícito y campos limitados (`select`) en listados.

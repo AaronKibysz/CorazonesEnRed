@@ -11,6 +11,7 @@ export const Invitations: CollectionConfig = {
     plural: 'Invitaciones',
   },
   admin: {
+    group: 'Directorio',
     useAsTitle: 'email',
     defaultColumns: ['email', 'oficina', 'rol', 'estado', 'vencimiento'],
   },

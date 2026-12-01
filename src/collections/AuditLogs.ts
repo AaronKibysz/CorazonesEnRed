@@ -13,6 +13,7 @@ export const AuditLogs: CollectionConfig = {
     plural: 'Registros de actividad',
   },
   admin: {
+    group: 'Sistema',
     useAsTitle: 'accion',
     defaultColumns: ['createdAt', 'accion', 'entidad', 'usuario', 'oficina'],
   },

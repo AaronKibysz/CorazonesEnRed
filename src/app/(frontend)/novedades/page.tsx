@@ -1,8 +1,20 @@
+import { Newspaper } from 'lucide-react'
+import type { Metadata } from 'next'
 import { getPayload } from 'payload'
 
 import config from '@payload-config'
 
-export const metadata = { title: 'Novedades' }
+import {
+  entradaDesdeNovedad,
+  TarjetaEditorial,
+} from '../../../components/public/TarjetaEditorial'
+import { EncabezadoSeccion, EstadoVacio, Ruta } from '../../../components/shared'
+import type { EventUpdate } from '../../../payload-types'
+
+export const metadata: Metadata = {
+  title: 'Novedades',
+  description: 'Avances y novedades de las campañas solidarias.',
+}
 
 export default async function PaginaNovedades() {
   const payload = await getPayload({ config })
@@ -14,21 +26,32 @@ export default async function PaginaNovedades() {
     limit: 50,
     overrideAccess: false,
   })
+  const entradas = (docs as EventUpdate[]).map((n) => entradaDesdeNovedad(n))
+
   return (
-    <section>
-      <h1 className="mb-6 text-3xl font-bold text-rose-700">Novedades</h1>
-      {docs.length === 0 ? (
-        <p className="text-slate-600">No hay novedades publicadas.</p>
+    <div className="container-page py-10 lg:py-14">
+      <Ruta elementos={[{ etiqueta: 'Inicio', href: '/' }, { etiqueta: 'Novedades' }]} className="mb-6" />
+
+      <EncabezadoSeccion
+        nivel="h1"
+        antetitulo="Actualidad"
+        titulo="Novedades"
+        descripcion="Avances, hitos y noticias de las campañas en curso."
+      />
+
+      {entradas.length === 0 ? (
+        <EstadoVacio
+          titulo="No hay novedades publicadas"
+          descripcion="Las oficinas están preparando contenido nuevo."
+          icono={Newspaper}
+        />
       ) : (
-        <ul className="space-y-4">
-          {docs.map((n: any) => (
-            <li key={n.id} className="rounded-lg border border-slate-200 p-4">
-              <h2 className="text-xl font-semibold text-rose-700">{n.titulo}</h2>
-              {n.descripcionCorta ? <p className="mt-1 text-slate-600">{n.descripcionCorta}</p> : null}
-            </li>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {entradas.map((entrada, i) => (
+            <TarjetaEditorial key={entrada.id} entrada={entrada} priority={i < 3} />
           ))}
-        </ul>
+        </div>
       )}
-    </section>
+    </div>
   )
 }

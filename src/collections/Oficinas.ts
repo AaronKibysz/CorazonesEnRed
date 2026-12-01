@@ -10,6 +10,7 @@ export const Oficinas: CollectionConfig = {
     plural: 'Oficinas',
   },
   admin: {
+    group: 'Directorio',
     useAsTitle: 'nombre',
     defaultColumns: ['nombre', 'ciudad', 'activa'],
   },

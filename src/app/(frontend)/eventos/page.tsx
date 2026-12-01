@@ -1,8 +1,13 @@
+import { HandHeart } from 'lucide-react'
+import type { Metadata } from 'next'
 import { getPayload } from 'payload'
 
 import config from '@payload-config'
 
-export const metadata = {
+import { TarjetaCampana } from '../../../components/public/TarjetaCampana'
+import { EncabezadoSeccion, EstadoVacio, Ruta } from '../../../components/shared'
+
+export const metadata: Metadata = {
   title: 'Eventos',
   description: 'Eventos solidarios de RED RE/MAX Mendoza Solidaria.',
 }
@@ -24,35 +29,29 @@ export default async function PaginaEventos() {
   })
 
   return (
-    <section>
-      <h1 className="mb-6 text-3xl font-bold text-rose-700">Eventos solidarios</h1>
+    <div className="container-page py-10 lg:py-14">
+      <Ruta elementos={[{ etiqueta: 'Inicio', href: '/' }, { etiqueta: 'Eventos' }]} className="mb-6" />
+
+      <EncabezadoSeccion
+        nivel="h1"
+        antetitulo="Campañas"
+        titulo="Eventos solidarios"
+        descripcion="Conocé las campañas activas de la red, sus fechas y las oficinas que las sostienen."
+      />
+
       {eventos.length === 0 ? (
-        <p className="text-slate-600">No hay eventos publicados por el momento.</p>
+        <EstadoVacio
+          titulo="No hay eventos publicados por el momento"
+          descripcion="Estamos preparando nuevas iniciativas solidarias."
+          icono={HandHeart}
+        />
       ) : (
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {eventos.map((evento: any) => (
-            <li key={evento.id} className="rounded-lg border border-slate-200 p-4 shadow-sm">
-              <a href={`/eventos/${evento.slug}`} className="block">
-                <h2 className="text-xl font-semibold text-rose-700 hover:underline">{evento.nombre}</h2>
-              </a>
-              {evento.resumenBreve ? (
-                <p className="mt-2 text-sm text-slate-600">{evento.resumenBreve}</p>
-              ) : null}
-              {evento.fechaInicio ? (
-                <p className="mt-2 text-xs text-slate-500">
-                  {new Date(evento.fechaInicio).toLocaleDateString('es-AR')}
-                  {evento.fechaFin ? ` — ${new Date(evento.fechaFin).toLocaleDateString('es-AR')}` : ''}
-                </p>
-              ) : evento.sinFechaInicio ? (
-                <p className="mt-2 text-xs text-slate-500">Fecha a confirmar</p>
-              ) : null}
-              {evento.oficinaResponsable?.nombre ? (
-                <p className="mt-1 text-xs text-slate-500">Responsable: {evento.oficinaResponsable.nombre}</p>
-              ) : null}
-            </li>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {eventos.map((evento, i) => (
+            <TarjetaCampana key={evento.id} evento={evento} priority={i < 3} />
           ))}
-        </ul>
+        </div>
       )}
-    </section>
+    </div>
   )
 }

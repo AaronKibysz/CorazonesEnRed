@@ -11,6 +11,7 @@ export const ReceptionPoints: CollectionConfig = {
     plural: 'Puntos de recepción',
   },
   admin: {
+    group: 'Ubicaciones',
     useAsTitle: 'nombre',
     defaultColumns: ['nombre', 'tipo', 'activo'],
   },

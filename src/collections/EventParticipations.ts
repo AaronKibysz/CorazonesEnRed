@@ -11,6 +11,7 @@ export const EventParticipations: CollectionConfig = {
     plural: 'Participaciones en eventos',
   },
   admin: {
+    group: 'Campañas',
     useAsTitle: 'estado',
     defaultColumns: ['evento', 'oficina', 'estado', 'fechaEnvio'],
   },

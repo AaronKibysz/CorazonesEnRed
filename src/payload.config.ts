@@ -35,8 +35,15 @@ const entorno = leerEntorno()
 export default buildConfig({
   admin: {
     user: Users.slug,
+    // Panel de inicio con accesos rápidos filtrados por permisos del rol.
+    components: {
+      beforeDashboard: ['./components/admin/PanelInicio.tsx#PanelInicio'],
+    },
     importMap: {
       baseDir: dirSrc,
+    },
+    meta: {
+      titleSuffix: ' · Corazones en RED',
     },
   },
   globals: [SiteSettings],

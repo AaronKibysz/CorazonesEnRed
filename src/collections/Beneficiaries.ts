@@ -10,6 +10,7 @@ export const Beneficiaries: CollectionConfig = {
     plural: 'Beneficiarios',
   },
   admin: {
+    group: 'Datos',
     useAsTitle: 'nombre',
     defaultColumns: ['nombre', 'tipo', 'publicable', 'contienePersonasMenores'],
   },

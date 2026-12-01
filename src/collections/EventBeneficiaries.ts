@@ -11,6 +11,7 @@ export const EventBeneficiaries: CollectionConfig = {
     plural: 'Beneficiarios de evento',
   },
   admin: {
+    group: 'Campañas',
     useAsTitle: 'beneficiario',
     defaultColumns: ['evento', 'beneficiario', 'publicable', 'alcance'],
   },

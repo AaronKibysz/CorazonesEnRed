@@ -450,6 +450,10 @@ export interface Event {
   id: number;
   nombre: string;
   slug: string;
+  /**
+   * Fotografía principal de la campaña en el portal público.
+   */
+  portada?: (number | null) | Media;
   resumenBreve?: string | null;
   descripcionCompleta?: {
     root: {
@@ -1227,6 +1231,7 @@ export interface BeneficiariesSelect<T extends boolean = true> {
 export interface EventsSelect<T extends boolean = true> {
   nombre?: T;
   slug?: T;
+  portada?: T;
   resumenBreve?: T;
   descripcionCompleta?: T;
   objetivos?: T;
@@ -1530,6 +1535,26 @@ export interface SiteSetting {
     enlaceBoton?: string | null;
   };
   mensajeCierre?: string | null;
+  sobreNosotros?: {
+    titulo?: string | null;
+    resumen?: string | null;
+    imagen?: (number | null) | Media;
+    contenido?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+  };
   redes?:
     | {
         nombre: string;
@@ -1540,6 +1565,11 @@ export interface SiteSetting {
   contacto?: {
     email?: string | null;
     telefono?: string | null;
+  };
+  pie?: {
+    descripcionInstitucional?: string | null;
+    enlaceLegal?: string | null;
+    textoLegal?: string | null;
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1559,6 +1589,14 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         enlaceBoton?: T;
       };
   mensajeCierre?: T;
+  sobreNosotros?:
+    | T
+    | {
+        titulo?: T;
+        resumen?: T;
+        imagen?: T;
+        contenido?: T;
+      };
   redes?:
     | T
     | {
@@ -1571,6 +1609,13 @@ export interface SiteSettingsSelect<T extends boolean = true> {
     | {
         email?: T;
         telefono?: T;
+      };
+  pie?:
+    | T
+    | {
+        descripcionInstitucional?: T;
+        enlaceLegal?: T;
+        textoLegal?: T;
       };
   updatedAt?: T;
   createdAt?: T;

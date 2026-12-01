@@ -3,6 +3,8 @@ import { getPayload } from 'payload'
 
 import config from '@payload-config'
 
+export const revalidate = 3600
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const payload = await getPayload({ config })
   const base = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
@@ -22,7 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/oficinas`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${base}/colaborar`, changeFrequency: 'weekly', priority: 0.7 },
   ]
-  for (const e of eventos as any[]) {
+  for (const e of eventos) {
     urls.push({ url: `${base}/eventos/${e.slug}`, changeFrequency: 'weekly', priority: 0.8 })
   }
   return urls

@@ -12,6 +12,7 @@ export const Events: CollectionConfig = {
     plural: 'Eventos',
   },
   admin: {
+    group: 'Campañas',
     useAsTitle: 'nombre',
     defaultColumns: ['nombre', 'estadoPublicacion', 'estadoEvento', 'oficinaResponsable', 'fechaInicio'],
   },
@@ -106,6 +107,16 @@ export const Events: CollectionConfig = {
       unique: true,
       index: true,
       label: 'Identificador (slug)',
+    },
+    {
+      name: 'portada',
+      type: 'relationship',
+      relationTo: 'media',
+      label: 'Imagen de portada',
+      admin: {
+        description: 'Fotografía principal de la campaña en el portal público.',
+        position: 'sidebar',
+      },
     },
     {
       name: 'resumenBreve',

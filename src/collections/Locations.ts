@@ -11,6 +11,7 @@ export const Locations: CollectionConfig = {
     plural: 'Ubicaciones',
   },
   admin: {
+    group: 'Ubicaciones',
     useAsTitle: 'nombre',
     defaultColumns: ['nombre', 'tipo', 'ciudad', 'activa'],
   },

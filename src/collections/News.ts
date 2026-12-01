@@ -21,6 +21,7 @@ export const News: CollectionConfig = {
     plural: 'Noticias',
   },
   admin: {
+    group: 'Contenidos',
     useAsTitle: 'titulo',
     defaultColumns: ['titulo', 'oficina', 'estadoPublicacion', 'fecha'],
   },

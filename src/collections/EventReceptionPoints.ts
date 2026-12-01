@@ -11,6 +11,7 @@ export const EventReceptionPoints: CollectionConfig = {
     plural: 'Puntos de recepción de evento',
   },
   admin: {
+    group: 'Campañas',
     useAsTitle: 'estadoRecepcion',
     defaultColumns: ['evento', 'puntoRecepcion', 'estadoRecepcion'],
   },

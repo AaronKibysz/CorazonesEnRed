@@ -32,6 +32,17 @@ export const SiteSettings: GlobalConfig = {
       label: 'Mensaje de cierre',
     },
     {
+      name: 'sobreNosotros',
+      type: 'group',
+      label: 'Sobre nosotros',
+      fields: [
+        { name: 'titulo', type: 'text', label: 'Título', defaultValue: 'Sobre nosotros' },
+        { name: 'resumen', type: 'textarea', label: 'Resumen' },
+        { name: 'imagen', type: 'upload', relationTo: 'media', label: 'Imagen' },
+        { name: 'contenido', type: 'richText', label: 'Contenido' },
+      ],
+    },
+    {
       name: 'redes',
       type: 'array',
       label: 'Redes sociales',
@@ -47,6 +58,22 @@ export const SiteSettings: GlobalConfig = {
       fields: [
         { name: 'email', type: 'email', label: 'Correo' },
         { name: 'telefono', type: 'text', label: 'Teléfono' },
+      ],
+    },
+    {
+      name: 'pie',
+      type: 'group',
+      label: 'Pie de página',
+      fields: [
+        {
+          name: 'descripcionInstitucional',
+          type: 'textarea',
+          label: 'Descripción institucional',
+          defaultValue:
+            'RED RE/MAX Mendoza Solidaria une a oficinas y personas para sostener iniciativas solidarias en la provincia de Mendoza.',
+        },
+        { name: 'enlaceLegal', type: 'text', label: 'Enlace de información legal (URL)' },
+        { name: 'textoLegal', type: 'text', label: 'Texto legal', defaultValue: 'Todos los derechos reservados.' },
       ],
     },
   ],

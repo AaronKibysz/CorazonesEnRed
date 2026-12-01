@@ -10,6 +10,7 @@ export const DonationTypes: CollectionConfig = {
     plural: 'Tipos de donación',
   },
   admin: {
+    group: 'Datos',
     useAsTitle: 'nombre',
     defaultColumns: ['nombre', 'activo', 'orden'],
   },

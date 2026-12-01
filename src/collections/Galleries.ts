@@ -11,6 +11,7 @@ export const Galleries: CollectionConfig = {
     plural: 'Galerías',
   },
   admin: {
+    group: 'Contenidos',
     useAsTitle: 'titulo',
     defaultColumns: ['titulo', 'tipo', 'oficina', 'estado', 'fecha'],
   },

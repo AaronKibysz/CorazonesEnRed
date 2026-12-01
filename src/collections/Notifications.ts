@@ -10,6 +10,7 @@ export const Notifications: CollectionConfig = {
     plural: 'Notificaciones',
   },
   admin: {
+    group: 'Directorio',
     useAsTitle: 'titulo',
     defaultColumns: ['titulo', 'usuario', 'tipo', 'leida', 'createdAt'],
   },

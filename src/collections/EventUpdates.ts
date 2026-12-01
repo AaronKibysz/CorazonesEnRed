@@ -21,6 +21,7 @@ export const EventUpdates: CollectionConfig = {
     plural: 'Novedades',
   },
   admin: {
+    group: 'Contenidos',
     useAsTitle: 'titulo',
     defaultColumns: ['titulo', 'evento', 'oficina', 'estadoPublicacion', 'fecha'],
   },

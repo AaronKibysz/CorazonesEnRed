@@ -10,6 +10,7 @@ export const EventCategories: CollectionConfig = {
     plural: 'Categorías de eventos',
   },
   admin: {
+    group: 'Campañas',
     useAsTitle: 'nombre',
     defaultColumns: ['nombre', 'activa', 'orden'],
   },

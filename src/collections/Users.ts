@@ -12,6 +12,7 @@ export const Users: CollectionConfig = {
     plural: 'Usuarios',
   },
   admin: {
+    group: 'Directorio',
     useAsTitle: 'email',
     defaultColumns: ['email', 'nombre', 'rol', 'oficina', 'activo'],
   },

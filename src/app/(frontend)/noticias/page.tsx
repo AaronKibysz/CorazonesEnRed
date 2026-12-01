@@ -1,8 +1,20 @@
+import { Newspaper } from 'lucide-react'
+import type { Metadata } from 'next'
 import { getPayload } from 'payload'
 
 import config from '@payload-config'
 
-export const metadata = { title: 'Noticias' }
+import {
+  entradaDesdeNoticia,
+  TarjetaEditorial,
+} from '../../../components/public/TarjetaEditorial'
+import { EncabezadoSeccion, EstadoVacio, Ruta } from '../../../components/shared'
+import type { News } from '../../../payload-types'
+
+export const metadata: Metadata = {
+  title: 'Noticias',
+  description: 'Noticias institucionales de RED RE/MAX Mendoza Solidaria.',
+}
 
 export default async function PaginaNoticias() {
   const payload = await getPayload({ config })
@@ -14,22 +26,32 @@ export default async function PaginaNoticias() {
     limit: 50,
     overrideAccess: false,
   })
+  const entradas = (docs as News[]).map((n) => entradaDesdeNoticia(n))
+
   return (
-    <section>
-      <h1 className="mb-6 text-3xl font-bold text-rose-700">Noticias</h1>
-      {docs.length === 0 ? (
-        <p className="text-slate-600">No hay noticias publicadas.</p>
+    <div className="container-page py-10 lg:py-14">
+      <Ruta elementos={[{ etiqueta: 'Inicio', href: '/' }, { etiqueta: 'Noticias' }]} className="mb-6" />
+
+      <EncabezadoSeccion
+        nivel="h1"
+        antetitulo="Institucional"
+        titulo="Noticias"
+        descripcion="Comunicados y noticias de la red."
+      />
+
+      {entradas.length === 0 ? (
+        <EstadoVacio
+          titulo="No hay noticias publicadas"
+          descripcion="Próximamente publicaremos novedades institucionales."
+          icono={Newspaper}
+        />
       ) : (
-        <ul className="space-y-4">
-          {docs.map((n: any) => (
-            <li key={n.id} className="rounded-lg border border-slate-200 p-4">
-              <h2 className="text-xl font-semibold text-rose-700">{n.titulo}</h2>
-              {n.descripcion ? <p className="mt-1 text-slate-600">{n.descripcion}</p> : null}
-              {n.fecha ? <p className="mt-1 text-xs text-slate-500">{new Date(n.fecha).toLocaleDateString('es-AR')}</p> : null}
-            </li>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {entradas.map((entrada, i) => (
+            <TarjetaEditorial key={entrada.id} entrada={entrada} priority={i < 3} />
           ))}
-        </ul>
+        </div>
       )}
-    </section>
+    </div>
   )
 }

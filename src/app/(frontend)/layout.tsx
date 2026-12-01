@@ -1,11 +1,21 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
+import { getPayload } from 'payload'
 
+import config from '@payload-config'
+
+import { SitioFooter } from '../../components/public/SitioFooter'
+import { SitioHeader } from '../../components/public/SitioHeader'
+import { claseTipografia } from '../../lib/tipografia'
+import type { SiteSetting } from '../../payload-types'
 import '../globals.css'
+
+// Sin esto las páginas públicas se prerenderizan en el build y no reflejan lo publicado en el CMS hasta un nuevo deploy.
+export const revalidate = 60
 
 export const metadata: Metadata = {
   title: {
-    default: 'Corazones en RED',
+    default: 'Corazones en RED — RED RE/MAX Mendoza Solidaria',
     template: '%s · Corazones en RED',
   },
   description: 'Iniciativas solidarias de RED RE/MAX Mendoza Solidaria.',
@@ -17,33 +27,30 @@ export const metadata: Metadata = {
   },
 }
 
-export default function LayoutPublico({ children }: { children: ReactNode }) {
+export default async function LayoutPublico({ children }: { children: ReactNode }) {
+  // El global puede no existir todavía (base recién migrada): se tolera.
+  let ajustes: Partial<SiteSetting> = {}
+  try {
+    const payload = await getPayload({ config })
+    ajustes = (await payload.findGlobal({ slug: 'site-settings', depth: 0 })) as Partial<SiteSetting>
+  } catch {
+    ajustes = {}
+  }
+
   return (
-    <html lang="es-AR">
-      <body className="min-h-screen bg-white text-slate-800 antialiased">
-        <header className="border-b border-slate-200 bg-white">
-          <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-            <a href="/" className="flex items-center gap-3" aria-label="Inicio - Corazones en RED">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logos/logo.jpeg" alt="Logo RED RE/MAX Mendoza Solidaria" className="h-10 w-auto" />
-              <span className="text-lg font-semibold text-rose-700">Corazones en RED</span>
-            </a>
-            <nav aria-label="Principal" className="hidden gap-6 text-sm font-medium md:flex">
-              <a href="/eventos" className="hover:text-rose-700">Eventos</a>
-              <a href="/novedades" className="hover:text-rose-700">Novedades</a>
-              <a href="/noticias" className="hover:text-rose-700">Noticias</a>
-              <a href="/galerias" className="hover:text-rose-700">Galerías</a>
-              <a href="/oficinas" className="hover:text-rose-700">Oficinas</a>
-              <a href="/colaborar" className="hover:text-rose-700">Dónde colaborar</a>
-            </nav>
-          </div>
-        </header>
-        <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
-        <footer className="border-t border-slate-200 bg-slate-50">
-          <div className="mx-auto max-w-6xl px-4 py-6 text-sm text-slate-600">
-            <p>© RED RE/MAX Mendoza Solidaria. Todos los derechos reservados.</p>
-          </div>
-        </footer>
+    <html lang="es-AR" className={claseTipografia}>
+      <body className="flex min-h-screen flex-col bg-background text-foreground antialiased">
+        <a
+          href="#contenido"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-sm focus:text-white"
+        >
+          Saltar al contenido
+        </a>
+        <SitioHeader />
+        <main id="contenido" className="flex-1">
+          {children}
+        </main>
+        <SitioFooter ajustes={ajustes} />
       </body>
     </html>
   )

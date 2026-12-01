@@ -1,0 +1,172 @@
+// ---------------------------------------------------------------------------
+// Tema del CMS — Corazones en RED
+//
+// Payload expone el panel como variables CSS (`--theme-*`, `--color-*`) dentro
+// de la capa `payload-default`. Estas reglas se escriben sin capa, por lo que
+// tienen prioridad sobre ellas sin reescribir el CSS del admin.
+// Identidad: rojo institucional #D81828, azul #0038A0, neutros #101010/#F5F6F8.
+// ---------------------------------------------------------------------------
+
+:root {
+  // Tipografía del sistema (mismo stack que el portal público).
+  --font-body:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  // Radios y contorno del sistema de diseño.
+  --style-radius-s: 4px;
+  --style-radius-m: 6px;
+  --style-radius-l: 10px;
+
+  // Acentos de marca reutilizables dentro del admin.
+  --marca-rojo: #d81828;
+  --marca-rojo-oscuro: #b31421;
+  --marca-azul: #0038a0;
+  --marca-fondo: #f5f6f8;
+}
+
+html {
+  font-family: var(--font-body);
+}
+
+// Titulares y etiquetas con la display del sistema.
+h1,
+h2,
+h3,
+.field-label,
+.nav-group__toggle,
+.dashboard__label {
+  font-family: var(--font-display);
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.015em;
+}
+
+// ---------------------------------------------------------------------------
+// Navegación lateral
+// ---------------------------------------------------------------------------
+.nav {
+  border-right: 1px solid var(--theme-elevation-150);
+}
+
+.nav__link {
+  border-radius: var(--style-radius-m);
+  padding-block: 6px;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.nav__link:hover,
+.nav__link:focus-visible {
+  background-color: var(--theme-elevation-100);
+  text-decoration: none;
+}
+
+// Indicador de sección activa en el color de marca.
+.nav__link-indicator {
+  background: var(--marca-rojo);
+}
+
+.nav__link.active {
+  color: var(--marca-rojo-oscuro);
+  font-weight: 600;
+}
+
+html[data-theme='dark'] .nav__link.active {
+  color: var(--marca-rojo);
+}
+
+// ---------------------------------------------------------------------------
+// Botones
+// ---------------------------------------------------------------------------
+.btn--style-primary {
+  --color: #ffffff;
+  --bg-color: var(--marca-rojo);
+  --hover-bg: var(--marca-rojo-oscuro);
+  --hover-color: #ffffff;
+
+  font-weight: 600;
+
+  &.btn--disabled {
+    --bg-color: var(--theme-elevation-200);
+    --color: var(--theme-elevation-600);
+    --hover-bg: var(--theme-elevation-200);
+    --hover-color: var(--theme-elevation-600);
+  }
+}
+
+.btn--style-secondary {
+  font-weight: 500;
+}
+
+// ---------------------------------------------------------------------------
+// Campos de formulario
+// ---------------------------------------------------------------------------
+input,
+textarea,
+select {
+  border-radius: var(--style-radius-m);
+}
+
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='number'],
+input[type='search'],
+textarea,
+select {
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+// Foco visible con el azul institucional (contraste AA sobre blanco).
+input[type='text']:focus,
+input[type='email']:focus,
+input[type='password']:focus,
+input[type='number']:focus,
+input[type='search']:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--marca-azul);
+  box-shadow: 0 0 0 3px rgba(0, 56, 160, 0.18);
+  outline: none;
+}
+
+// ---------------------------------------------------------------------------
+// Detalles editoriales
+// ---------------------------------------------------------------------------
+::selection {
+  background: rgba(216, 24, 40, 0.18);
+}
+
+// Cabecera del panel con un filete de marca sutil.
+.app-header {
+  border-bottom: 1px solid var(--theme-elevation-150);
+}
+
+// Tarjetas y paneles del dashboard con el radio del sistema.
+.dashboard__container,
+.rows .row,
+.cell,
+.card {
+  border-radius: var(--style-radius-l);
+}
+
+// Etiquetas de estado con el display del sistema.
+.pill {
+  font-family: var(--font-display);
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+// Respeto por la preferencia de movimiento reducido.
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

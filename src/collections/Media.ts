@@ -14,6 +14,7 @@ export const Media: CollectionConfig = {
     plural: 'Archivos multimedia',
   },
   admin: {
+    group: 'Contenidos',
     useAsTitle: 'filename',
     defaultColumns: ['filename', 'tipo', 'visibilidad', 'oficina', 'createdAt'],
   },
