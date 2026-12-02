@@ -132,7 +132,7 @@ export function SitioFooter({ ajustes }: { ajustes: Ajustes }) {
       </div>
 
       <div className="border-t border-neutral-800">
-        <div className="container-page flex flex-col items-center justify-between gap-3 py-5 text-xs text-neutral-500 sm:flex-row">
+        <div className="container-page flex flex-col items-center justify-between gap-3 py-5 text-xs text-neutral-200 sm:flex-row">
           <p>
             © {new Date().getFullYear()} RED RE/MAX Mendoza Solidaria.{' '}
             {pie?.textoLegal ?? 'Todos los derechos reservados.'}
